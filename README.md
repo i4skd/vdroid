@@ -29,7 +29,9 @@ npm install
 npm run dev
 ```
 
-Then open the localhost URL Vite prints in your terminal.
+Then open http://127.0.0.1:5173 in your browser.
+
+Requires Node.js 18 or newer (`node -v` to check).
 
 ## Build
 
@@ -40,6 +42,6 @@ npm run preview
 
 ## Stack
 
-React 19, TanStack Start / Router / Query, Tailwind CSS, Radix UI, Vite.
+React 19, TanStack Router / Query, Tailwind CSS, Radix UI, Vite.
 
 Built by Issam Keddar.

@@ -1,56 +1,38 @@
-import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Outlet, createRootRoute, useRouterState } from "@tanstack/react-router";
 import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
-import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vdroid — Android in the cloud" },
-      {
-        name: "description",
-        content:
-          "Plan, launch and connect containerized Android instances on your own Ubuntu host: redroid, Docker, GPU rendering, adb and scrcpy.",
-      },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
-    ],
+    meta: [{ title: "Vdroid — Android in the cloud" }],
   }),
   errorComponent: DefaultCatchBoundary,
   notFoundComponent: () => <NotFound />,
-  shellComponent: RootDocument,
   component: RootComponent,
 });
 
 function RootComponent() {
+  const title = useRouterState({
+    select: (s) => {
+      for (let i = s.matches.length - 1; i >= 0; i--) {
+        const meta = s.matches[i].meta;
+        const found = meta?.find((m) => m && typeof m.title === "string");
+        if (found) return found.title;
+      }
+      return "Vdroid — Android in the cloud";
+    },
+  });
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
   return (
     <>
       <Outlet />
       <Toaster />
     </>
-  );
-}
-
-function RootDocument({ children }) {
-  return (
-    <html lang="en" className="dark">
-      <head>
-        <HeadContent />
-      </head>
-      <body data-react-root="true">
-        {children}
-        <Scripts />
-      </body>
-    </html>
   );
 }
