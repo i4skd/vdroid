@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 232 18% 4%;
+    --foreground: 228 16% 94%;
+    --card: 232 14% 7%;
+    --card-foreground: 228 16% 94%;
+    --popover: 232 14% 7%;
+    --popover-foreground: 228 16% 94%;
+    --primary: 255 88% 76%;
+    --primary-foreground: 250 45% 10%;
+    --secondary: 232 9% 12%;
+    --secondary-foreground: 228 16% 92%;
+    --muted: 232 9% 11%;
+    --muted-foreground: 228 9% 62%;
+    --accent: 255 26% 17%;
+    --accent-foreground: 228 16% 96%;
+    --destructive: 0 68% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 232 9% 16%;
+    --input: 232 9% 18%;
+    --ring: 255 88% 76%;
+    --chart-1: 255 88% 76%;
+    --chart-2: 168 62% 62%;
+    --chart-3: 38 92% 68%;
+    --chart-4: 202 78% 66%;
+    --chart-5: 330 72% 70%;
+    --radius: 0.75rem;
+    --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 232 14% 5%;
+    --sidebar-foreground: 228 12% 86%;
+    --sidebar-primary: 255 88% 76%;
+    --sidebar-primary-foreground: 250 45% 10%;
+    --sidebar-accent: 232 9% 11%;
+    --sidebar-accent-foreground: 228 16% 94%;
+    --sidebar-border: 232 9% 14%;
+    --sidebar-ring: 255 88% 76%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  input,
+  textarea,
+  select {
+    min-width: 0;
+  }
+
+  ::selection {
+    background-color: hsl(255 88% 76% / 0.26);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(0 0% 100% / 0.08);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(0 0% 100% / 0.14);
+  }
+}
+
+@layer utilities {
+  .veil-grid {
+    background-image:
+      linear-gradient(to right, hsl(0 0% 100% / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 100% / 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .veil-dots {
+    background-image: radial-gradient(hsl(0 0% 100% / 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .panel-sheen {
+    background-image: linear-gradient(180deg, hsl(0 0% 100% / 0.045), hsl(0 0% 100% / 0));
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .rise {
+    animation: rise 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .rise-1 {
+    animation-delay: 0.06s;
+  }
+
+  .rise-2 {
+    animation-delay: 0.12s;
+  }
+
+  .rise-3 {
+    animation-delay: 0.18s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
